@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academics - Cambridge Public High School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:#f9fafc;color:#333;scroll-behavior:smooth;}
+
+    /* Navbar */
+    header{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);
+      display:flex;justify-content:space-between;align-items:center;padding:15px 30px;z-index:1000;transition:0.3s;}
+    header .logo{display:flex;align-items:center;gap:10px;font-weight:bold;color:white;}
+    header .logo img{width:45px;height:45px;border-radius:50%;}
+    header nav ul{display:flex;gap:20px;list-style:none;}
+    header nav ul li a{color:white;text-decoration:none;font-weight:500;position:relative;}
+    header nav ul li a::after{content:"";position:absolute;bottom:-4px;left:0;width:0;height:3px;background:#ffd84d;transition:0.3s;}
+    header nav ul li a:hover::after{width:100%;}
+    .menu-toggle{display:none;font-size:26px;color:white;cursor:pointer;}
+    @media(max-width:768px){
+      .menu-toggle{display:block;}
+      header nav ul{display:none;flex-direction:column;background:rgba(0,0,0,0.9);position:absolute;top:60px;right:20px;padding:15px;border-radius:10px;}
+      header nav ul.show{display:flex;}
+    }
+
+    /* Hero */
+    .hero{height:60vh;background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('classroom.jpg') center/cover no-repeat;
+      display:flex;align-items:center;justify-content:center;text-align:center;color:white;flex-direction:column;}
+    .hero h1{font-size:42px;margin-bottom:10px;}
+    .hero p{font-size:18px;max-width:600px;}
+
+    section{padding:70px 20px;max-width:1100px;margin:auto;text-align:center;}
+    h2.section-title{font-size:34px;margin-bottom:25px;background:linear-gradient(45deg,#ff416c,#ff4b2b);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+    /* Cards */
+    .cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+    .card{background:white;width:280px;padding:20px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,0.1);
+      transition:0.3s;text-align:center;}
+    .card:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 6px 16px rgba(0,0,0,0.2);}
+    .card h3{color:#ff416c;margin-bottom:8px;}
+
+    /* Timeline */
+    .timeline{position:relative;margin-top:40px;padding-left:20px;border-left:3px solid #ff416c;}
+    .timeline-item{margin-bottom:30px;position:relative;}
+    .timeline-item::before{content:'';position:absolute;left:-11px;top:5px;width:20px;height:20px;background:#ff416c;
+      border-radius:50%;}
+    .timeline-item h4{margin-bottom:5px;color:#2a5298;}
+    .timeline-item p{color:#555;}
+
+    /* Subjects */
+    .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:30px;}
+    .subject-box{background:white;padding:15px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    .subject-box h4{color:#ff4b2b;margin-bottom:5px;}
+
+    .btn{display:inline-block;margin-top:15px;padding:12px 20px;background:linear-gradient(45deg,#ff416c,#ff4b2b);
+      color:white;border-radius:6px;text-decoration:none;font-weight:600;transition:0.3s;}
+    .btn:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(255,75,43,0.4);}
+
+    footer{background:#222;color:white;text-align:center;padding:15px;margin-top:40px;}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="logo.jpg"> Cambridge Public HS</div>
+  <div class="menu-toggle" id="menu-toggle">☰</div>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="academics.html" class="active">Academics</a></li>
+      <li><a href="faculty.html">Faculty</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Our Academics</h1>
+  <p>Empowering students with knowledge, skills, and values for a brighter future.</p>
+</section>
+
+<section>
+  <h2 class="section-title">Academic Streams</h2>
+  <div class="cards">
+    <div class="card"><h3>Primary Classes</h3><p>Foundational learning with focus on creativity and curiosity.</p></div>
+    <div class="card"><h3>Middle School</h3><p>Balanced academics and extracurriculars for holistic growth.</p></div>
+    <div class="card"><h3>High School</h3><p>Advanced curriculum preparing students for higher education.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Academic Year Timeline</h2>
+  <div class="timeline">
+    <div class="timeline-item"><h4>April</h4><p>New session begins & orientation.</p></div>
+    <div class="timeline-item"><h4>June</h4><p>First Term Assessments.</p></div>
+    <div class="timeline-item"><h4>October</h4><p>Mid-Term Examinations.</p></div>
+    <div class="timeline-item"><h4>March</h4><p>Final Examinations & Annual Day.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Subjects Offered</h2>
+  <div class="subjects">
+    <div class="subject-box"><h4>Mathematics</h4><p>Logical reasoning and problem solving.</p></div>
+    <div class="subject-box"><h4>Science</h4><p>Exploring the world through experiments.</p></div>
+    <div class="subject-box"><h4>English</h4><p>Communication, creativity & literature.</p></div>
+    <div class="subject-box"><h4>Social Studies</h4><p>History, geography & civic sense.</p></div>
+    <div class="subject-box"><h4>ICT</h4><p>Technology and coding basics.</p></div>
+  </div>
+  <a href="index.html#admission" class="btn">Apply for Admission</a>
+</section>
+
+<footer>
+  <p>© 2025 Cambridge Public High School | All Rights Reserved</p>
+</footer>
+
+<script>
+  document.getElementById("menu-toggle").addEventListener("click",()=>{
+    document.getElementById("nav-links").classList.toggle("show");
+  });
+</script>
+</body>
+</html>

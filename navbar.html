@@ -1,0 +1,30 @@
+<!-- ✅ navbar.html -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.jpg" alt="School Logo" />
+    Cambridge Public High School
+  </div>
+  <div class="menu-toggle" id="menu-toggle">☰</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="index.html#academics">Academics</a></li>
+    <li><a href="faculty.html">Faculty</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="index.html#admission">Admission</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    }
+  });
+</script>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty - Cambridge Public High School</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:#eef2f7;color:#222;}
+
+    /* Navbar */
+    .navbar{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:#2a4d9e;position:fixed;width:100%;top:0;z-index:1000;}
+    .logo{display:flex;align-items:center;gap:10px;color:white;font-weight:700;font-size:20px;}
+    .logo img{width:40px;height:40px;border-radius:50%;}
+    .menu-toggle{display:none;color:white;font-size:26px;cursor:pointer;}
+    .nav-links{display:flex;gap:20px;list-style:none;}
+    .nav-links a{text-decoration:none;color:white;font-weight:600;padding:6px 14px;border-radius:6px;}
+    .nav-links a:hover{background:rgba(255,255,255,0.2);}
+    .nav-links a.active{background:white;color:#2a4d9e;}
+    @media(max-width:768px){
+      .menu-toggle{display:block;}
+      .nav-links{display:none;flex-direction:column;position:absolute;top:60px;right:20px;background:rgba(42,77,158,0.95);padding:15px;border-radius:8px;}
+      .nav-links.show{display:flex;}
+    }
+
+    /* Header */
+    .faculty-header{text-align:center;padding:100px 20px 40px;background:linear-gradient(to right,#1e3c72,#2a5298);color:white;}
+    .faculty-header h1{font-size:40px;margin-bottom:8px;}
+    .faculty-header p{opacity:0.9;}
+
+    /* Grid */
+    .faculty-grid{max-width:1200px;margin:30px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;padding:20px;}
+    .faculty-card{
+      background:white;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,0.1);padding:20px;text-align:center;cursor:pointer;transition:.3s;
+      position:relative;overflow:hidden;
+    }
+    .faculty-card:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 6px 18px rgba(0,0,0,0.2);}
+    .faculty-card img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-top:-60px;border:4px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.2);transition:transform 0.4s ease;}
+    .faculty-card:hover img{transform:scale(1.15) rotate(3deg);}
+    .faculty-card h3{margin-top:15px;color:#1e3c72;font-size:18px;}
+    .faculty-card p{color:#555;font-size:14px;}
+
+    /* Shine Hover Effect */
+    .faculty-card::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.15);
+      transform: rotate(25deg);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .faculty-card:hover::after { opacity: 1; animation: shine 0.8s forwards; }
+    @keyframes shine { 0% { transform: translateX(-100%) rotate(25deg); } 100% { transform: translateX(100%) rotate(25deg); } }
+
+    /* Modal */
+    .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:2000;}
+    .modal-content{background:white;padding:25px;max-width:450px;width:90%;border-radius:14px;text-align:center;animation:pop 0.3s;}
+    .modal-content img{width:140px;height:140px;border-radius:50%;object-fit:cover;margin-bottom:12px;}
+    .modal-content h2{margin-bottom:5px;color:#1e3c72;}
+    .modal-content h4{margin-bottom:10px;color:#444;font-weight:500;}
+    .modal-content p{color:#555;margin-bottom:10px;}
+    .close-btn{position:absolute;top:15px;right:25px;font-size:26px;color:white;cursor:pointer;}
+    @keyframes pop{from{opacity:0;transform:scale(0.8);}to{opacity:1;transform:scale(1);}}
+
+    footer{background:#1e3c72;color:white;text-align:center;padding:15px;margin-top:40px;}
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo"><img src="logo.jpg"> Cambridge School</div>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faculty.html" class="active">Faculty</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="faculty-header">
+  <h1>Our Faculty</h1>
+  <p>Meet our experienced and passionate educators</p>
+</div>
+
+<div class="faculty-grid" id="facultyGrid"></div>
+
+<!-- Modal -->
+<div class="modal" id="experienceModal">
+  <div class="close-btn" id="closeExperience">✖</div>
+  <div class="modal-content">
+    <img id="expImg" src="" alt="">
+    <h2 id="expName"></h2>
+    <h4 id="expSubject"></h4>
+    <p id="expDetails"></p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Cambridge Public High School | All Rights Reserved</p>
+</footer>
+
+<script>
+  document.getElementById("menu-toggle").onclick = () =>
+    document.getElementById("nav-links").classList.toggle("show");
+
+  const facultyData = [
+    {name:"Mr. Haleem Sir",subject:"Mathematics",img:"mehak.jpg",exp:"15 years teaching Mathematics with expertise in Calculus, Algebra and Statistics."},
+    {name:"Ms. Sarah Ali",subject:"Science",img:"teacher2.jpg",exp:"10 years experience in Physics and Chemistry with practical learning methods."},
+    {name:"Mr. Imran Sheikh",subject:"English",img:"teacher3.jpg",exp:"8 years teaching English Literature and Grammar with innovative methods."},
+    {name:"Mrs. Aisha Khan",subject:"History",img:"teacher4.jpg",exp:"12 years of experience in World and Indian History."},
+    {name:"Mr. Raj Mehta",subject:"Geography",img:"teacher5.jpg",exp:"Expert in Earth Sciences and Cartography with 9 years experience."},
+    {name:"Ms. Priya Sharma",subject:"Biology",img:"teacher6.jpg",exp:"Specialist in Botany and Zoology, 7 years teaching experience."},
+    {name:"Mr. David Roy",subject:"Chemistry",img:"teacher7.jpg",exp:"11 years of Chemistry teaching, emphasizing lab experiments."},
+    {name:"Mrs. Neha Verma",subject:"Physics",img:"teacher8.jpg",exp:"9 years teaching Physics with focus on conceptual understanding."},
+    {name:"Mr. Omar Siddiqui",subject:"Computer Science",img:"teacher9.jpg",exp:"Full-stack developer turned teacher with 6 years of coding experience."},
+    {name:"Ms. Kavita Rao",subject:"Arts",img:"teacher10.jpg",exp:"8 years of teaching painting, crafts, and creative arts."},
+    {name:"Mr. Arjun Malhotra",subject:"Physical Education",img:"teacher11.jpg",exp:"Sports coach with 10+ years of experience in athletics training."},
+    {name:"Ms. Sneha Kapoor",subject:"Economics",img:"teacher12.jpg",exp:"Specialist in Micro and Macro Economics with 6 years of experience."},
+    {name:"Mr. Farhan Qureshi",subject:"Civics",img:"teacher13.jpg",exp:"Dedicated Civics teacher with expertise in Indian Constitution and Law."},
+    {name:"Mrs. Rina Das",subject:"Music",img:"teacher14.jpg",exp:"8 years of experience teaching classical and western music."},
+    {name:"Mr. Vikram Rao",subject:"Hindi",img:"teacher15.jpg",exp:"10 years teaching Hindi Literature and Grammar with passion."},
+    {name:"Ms. Ananya Iyer",subject:"Dance",img:"teacher16.jpg",exp:"Professional dancer with 9 years of teaching classical dance."},
+    {name:"Mr. Rohit Bansal",subject:"Commerce",img:"teacher17.jpg",exp:"Commerce teacher with expertise in Business Studies and Accounts."},
+    {name:"Ms. Jaya Sen",subject:"Psychology",img:"teacher18.jpg",exp:"7 years of experience in teaching Child and Developmental Psychology."},
+    {name:"Mr. Deepak Joshi",subject:"Environmental Science",img:"teacher19.jpg",exp:"Specialist in Ecology and Environmental Studies for 10 years."},
+    {name:"Ms. Sanya Arora",subject:"Philosophy",img:"teacher20.jpg",exp:"5 years of teaching Philosophy and Ethics with interactive sessions."}
+  ];
+
+  const facultyGrid = document.getElementById("facultyGrid");
+  const modal = document.getElementById("experienceModal");
+  const expImg = document.getElementById("expImg");
+  const expName = document.getElementById("expName");
+  const expSubject = document.getElementById("expSubject");
+  const expDetails = document.getElementById("expDetails");
+
+  facultyData.forEach(f => {
+    const card = document.createElement("div");
+    card.className = "faculty-card";
+    card.innerHTML = `
+      <img src="${f.img}" alt="${f.name}">
+      <h3>${f.name}</h3>
+      <p>${f.subject} Teacher</p>
+    `;
+    card.addEventListener("click", () => {
+      expImg.src = f.img;
+      expName.textContent = f.name;
+      expSubject.textContent = `${f.subject} Teacher`;
+      expDetails.textContent = f.exp;
+      modal.style.display = "flex";
+    });
+    facultyGrid.appendChild(card);
+  });
+
+  document.getElementById("closeExperience").onclick = () =>
+    modal.style.display = "none";
+
+  modal.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+</script>
+
+</body>
+</html>
